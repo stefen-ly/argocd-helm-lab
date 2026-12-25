@@ -27,3 +27,9 @@ spec:
 
     - group: secrets.hashicorp.com
       kind: VaultStaticSecret
+
+  roles:
+    - name: viewer
+      description: Read-only access to Vault application
+      policies:
+        - p, proj:vault-project:viewer, applications, get, vault-project/vault-app, allow
