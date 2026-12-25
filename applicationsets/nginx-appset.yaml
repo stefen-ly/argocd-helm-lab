@@ -1,0 +1,56 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: nginx-appset
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+
+  generators:
+    - list:
+        elements:
+          - environment: dev
+            valuesFile: dev-values.yaml
+            namespace: nginx-dev
+
+          - environment: staging
+            valuesFile: stag-values.yaml
+            namespace: nginx-staging
+
+          - environment: prod
+            valuesFile: prod-values.yaml
+            namespace: nginx-prod
+
+  template:
+    metadata:
+      name: 'nginx-{{ .environment }}'
+
+    spec:
+      project: default
+
+      source:
+        repoURL: https://github.com/stefen-ly/argocd-helm-lab.git
+        targetRevision: main
+        path: custom-chart
+        helm:
+          valueFiles:
+            - '{{ .valuesFile }}'
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{ .namespace }}'
+
+      syncPolicy:
+        automated:
+          enabled: true
+          prune: true
+          selfHeal: true
+
+        syncOptions:
+          - CreateNamespace=true
+
+  syncPolicy:
+    preserveResourcesOnDeletion: true
