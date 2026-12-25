@@ -1,7 +1,7 @@
 appName:
   app: nginx-production
 
-replicas: 10
+replicas: 3
 
 affinity:
   nodeAffinity:

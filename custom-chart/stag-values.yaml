@@ -1,7 +1,7 @@
 appName:
   app: nginx-stagging
 
-replicas: 5
+replicas: 2
 
 affinity:
   nodeAffinity:

@@ -1,0 +1,43 @@
+appName:
+  app: nginx-development
+
+replicas: 1
+
+affinity:
+  nodeAffinity:
+    requiredDuringSchedulingIgnoredDuringExecution:
+      nodeSelectorTerms:
+        - matchExpressions:
+            - key: kubernetes.io/os
+              operator: In
+              values:
+                - linux
+
+container:
+  name: nginx-cont
+  image: nginx:1.28.0
+  port: 80
+
+  env:
+    - name: POSTGRES_USER
+      value: postgres-dev
+    - name: POSTGRES_PASSWORD
+      value: dummy-lab-password
+    - name: POSTGRES_DATABASE
+      value: dev_db
+
+  volumeMounts:
+    - name: my-dev-vol
+      mountPath: /app/src/main/resources/images
+
+  volumes:
+    - name: my-dev-vol
+      emptyDir: {}
+
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "64Mi"
+    limits:
+      cpu: "500m"
+      memory: "128Mi"
