@@ -30,3 +30,15 @@ spec:
 
     - group: batch
       kind: Job
+
+  roles:
+    - name: developer
+      description: Read-only access to Nginx applications
+      policies:
+        - p, proj:nginx-project:developer, applications, get, nginx-project/*, allow
+
+    - name: operator
+      description: View Nginx applications and sync development
+      policies:
+        - p, proj:nginx-project:operator, applications, get, nginx-project/*, allow
+        - p, proj:nginx-project:operator, applications, sync, nginx-project/nginx-dev, allow
