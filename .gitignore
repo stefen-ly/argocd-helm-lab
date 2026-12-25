@@ -1,0 +1,15 @@
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*
+*.pem
+*.key
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+*.log
+*.bak
+kubeconfig*
+secrets/

@@ -1,0 +1,10 @@
+# Render Staging manifests
+render-stage:
+    helm template custom-stage . -f stag-values.yaml
+
+# Render Production manifests
+render-prod:
+    helm template custom-prod . -f prod-values.yaml
+
+# Render all environments
+render-all: render-stage render-prod

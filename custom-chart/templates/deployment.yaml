@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.appName.app }}-dpl
+spec:
+  # replicas: {{.Values.replicas}}
+  # selector:
+  #   matchLabels:
+  #     app: {{ .Values.appName.app }}
+  # template:
+  #   metadata:
+  #     labels:
+  #       app: {{ .Values.appName.app }}
+
+  replicas: {{.Values.replicas}}
+  {{- include "dpl-selector" . }}
+    spec:
+      affinity: 
+        {{- toYaml .Values.affinity | nindent 8}}  # this is use affinity
+      containers:
+      {{- with .Values.container }} #use with fucntion
+      - name: {{ .name }}
+        image: {{ .image }}
+        resources:
+        {{- toYaml .resources | nindent 10 }}
+          # limits:
+          #   memory: "128Mi"
+          #   cpu: "500m"
+        ports:
+        - containerPort: {{ .port }}
+
+        env: 
+        {{- range .env}}
+        - name: {{.name}}
+          value: {{.value | quote}}
+        {{- end}}
+      {{- end }}
+
+      # - name: {{ .Values.container.name }}
+      #   image: {{ .Values.container.image }}
+      #   resources:
+      #     limits:
+      #       memory: "128Mi"
+      #       cpu: "500m"
+      #   ports:
+      #   - containerPort: {{ .Values.container.port }}
+
+      
