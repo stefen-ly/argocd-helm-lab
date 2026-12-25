@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: nginx-project
+  namespace: argocd
+spec:
+  description: Restricted project for Nginx environments
+
+  sourceRepos:
+    - https://github.com/stefen-ly/argocd-helm-lab.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: nginx-dev
+
+    - server: https://kubernetes.default.svc
+      namespace: nginx-staging
+
+    - server: https://kubernetes.default.svc
+      namespace: nginx-prod
+
+  clusterResourceWhitelist: []
+
+  namespaceResourceWhitelist:
+    - group: apps
+      kind: Deployment
+
+    - group: ""
+      kind: Service
+
+    - group: batch
+      kind: Job

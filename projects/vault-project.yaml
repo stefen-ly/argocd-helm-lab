@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: vault-project
+  namespace: argocd
+spec:
+  description: Restricted project for Vault integration
+
+  sourceRepos:
+    - https://github.com/stefen-ly/argocd-helm-lab.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: spring-app
+
+  clusterResourceWhitelist: []
+
+  namespaceResourceWhitelist:
+    - group: ""
+      kind: ServiceAccount
+
+    - group: secrets.hashicorp.com
+      kind: VaultConnection
+
+    - group: secrets.hashicorp.com
+      kind: VaultAuth
+
+    - group: secrets.hashicorp.com
+      kind: VaultStaticSecret
