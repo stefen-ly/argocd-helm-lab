@@ -4,7 +4,7 @@ metadata:
   name: vault-app
   namespace: argocd
 spec:
-  project: default
+  project: vault-project
 
   source:
     repoURL: https://github.com/stefen-ly/argocd-helm-lab.git

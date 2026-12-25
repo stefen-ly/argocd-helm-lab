@@ -3,7 +3,6 @@ kind: ApplicationSet
 metadata:
   name: nginx-appset
   namespace: argocd
-
 spec:
   goTemplate: true
   goTemplateOptions:
@@ -27,9 +26,8 @@ spec:
   template:
     metadata:
       name: 'nginx-{{ .environment }}'
-
     spec:
-      project: default
+      project: nginx-project
 
       source:
         repoURL: https://github.com/stefen-ly/argocd-helm-lab.git
@@ -48,9 +46,6 @@ spec:
           enabled: true
           prune: true
           selfHeal: true
-
-        syncOptions:
-          - CreateNamespace=true
 
   syncPolicy:
     preserveResourcesOnDeletion: true
