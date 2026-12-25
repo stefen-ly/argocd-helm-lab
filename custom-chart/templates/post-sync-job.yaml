@@ -1,0 +1,42 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Values.appName.app }}-post-sync
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    argocd.argoproj.io/sync-wave: "1"
+
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 120
+
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+
+      containers:
+        - name: smoke-test
+          image: busybox:1.37.0
+
+          command:
+            - sh
+            - -c
+            - |
+              set -e
+
+              echo "Testing Nginx Service..."
+
+              wget -T 10 -qO- \
+                http://{{ .Values.appName.app }}-svc:{{ .Values.container.port }}
+
+              echo "Smoke test completed"
+
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "100m"
+              memory: "64Mi"

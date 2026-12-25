@@ -2,6 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: {{ .Values.appName.app }}-dpl
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+
 spec:
   # replicas: {{.Values.replicas}}
   # selector:
@@ -15,10 +18,10 @@ spec:
   replicas: {{.Values.replicas}}
   {{- include "dpl-selector" . }}
     spec:
-      affinity: 
-        {{- toYaml .Values.affinity | nindent 8}}  # this is use affinity
+      affinity:
+        {{- toYaml .Values.affinity | nindent 8}} # this is use affinity
       containers:
-      {{- with .Values.container }} #use with fucntion
+      {{- with .Values.container }} #use with function
       - name: {{ .name }}
         image: {{ .image }}
         resources:
@@ -29,7 +32,7 @@ spec:
         ports:
         - containerPort: {{ .port }}
 
-        env: 
+        env:
         {{- range .env}}
         - name: {{.name}}
           value: {{.value | quote}}
@@ -44,5 +47,3 @@ spec:
       #       cpu: "500m"
       #   ports:
       #   - containerPort: {{ .Values.container.port }}
-
-      
