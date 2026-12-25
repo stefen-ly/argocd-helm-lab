@@ -1,0 +1,14 @@
+apiVersion: secrets.hashicorp.com/v1beta1
+kind: VaultAuth
+metadata:
+  name: spring-app-auth
+  namespace: spring-app
+spec:
+  vaultConnectionRef: vault-connection
+  method: kubernetes
+  mount: kubernetes
+  kubernetes:
+    role: spring-app
+    serviceAccount: spring-app-sa
+    audiences:
+      - vault
